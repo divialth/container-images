@@ -41,7 +41,10 @@ jobs:
           path: ${{ env.DOCKERFILE_PATH }}
 
       - name: patch Dockerfiles
-        run: sed -i 's|supervisor|supervisor dnsutils|g' ${{ env.DOCKERFILE_PATH }}/*Dockerfile
+        run: |
+          sed -i 's|supervisor|supervisor dnsutils|g' "${{ env.DOCKERFILE_PATH }}"/*Dockerfile
+          # Ubuntu 26.04 removed the transitional ntp package; keep its NTPsec daemon.
+          sed -i -E 's|^([[:space:]]*)ntp([[:space:]]+\\[[:space:]]*)$|\1ntpsec\2|' "${{ env.DOCKERFILE_PATH }}"/*Dockerfile
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
