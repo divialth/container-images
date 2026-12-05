@@ -1,4 +1,4 @@
-FROM ghcr.io/linuxserver/baseimage-alpine:3.23@sha256:2daca693dcdf1d77c695412c55a1d2b03a94290018c2b375f5e03a3b87567338
+FROM ghcr.io/linuxserver/baseimage-alpine:3.23@sha256:61732e936812e18a8985b139e1dce3f991b7ae81ac1019e2b127717c108f759e
 
 # set version label
 ARG BUILD_DATE
