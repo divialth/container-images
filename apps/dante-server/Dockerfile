@@ -6,8 +6,8 @@ ARG VERSION
 LABEL build_version="Version:- ${VERSION} Build-date:- ${BUILD_DATE}"
 LABEL maintainer="divialth"
 
-# renovate: datasource=repology depName=alpine_3_23/dante-server versioning=loose
-ENV DANTE_VERSION="1.4.4-r0"
+# renovate: datasource=repology depName=alpine_3_25/dante-server versioning=loose
+ENV DANTE_VERSION="1.4.4-r1"
 
 RUN \
     echo "**** install packages ****" && \
